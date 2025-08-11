@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ryan Transportation Route Tracker</title>
+</head>
+<body>
+  <h1> Ryan Transportation Route Tracker</h1>
+
+  <form id="routeForm">
+    <label>Origin:</label>
+    <input type="text" id="origin" required><br><br>
+
+    <label>Destination:</label>
+    <input type="text" id="destination" required><br><br>
+
+    <label>ETA (minutes):</label>
+    <input type="text" id="eta" required><br><br>
+
+    <button type="submit">Add Route</button>
+  </form>
+
+  <h2>Routes:</h2>
+  <ul id="routeList"></ul>
+
+  <script>
+    const form = document.getElementById("routeForm");
+    const list = document.getElementById("routeList");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let origin = document.getElementById("origin").value;
+      let destination = document.getElementById("destination").value;
+      let eta = document.getElementById("eta").value;
+
+      let li = document.createElement("li");
+      li.textContent = origin + " -> " + destination + " (" + eta + " mins)";
+
+      let btn = document.createElement("button");
+      btn.textContent = "Delete";
+      btn.onclick = function() {
+        list.removeChild(li);
+      };
+
+      li.appendChild(document.createTextNode(" "));
+      li.appendChild(btn);
+
+      list.appendChild(li);
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
